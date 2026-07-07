@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Maya Kuman — Kelas 1 SD 4 Tamblang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-sky:#EAF7F5;
+    --bg-deep:#CFEFEA;
+    --lab-teal:#1B998B;
+    --lab-teal-dark:#0F6E63;
+    --germ-green:#7CB518;
+    --germ-green-dark:#5A870F;
+    --soap-yellow:#FFC94A;
+    --alert-coral:#FF6B5B;
+    --ink:#163832;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:'Nunito',sans-serif;background:radial-gradient(ellipse at top,#F5FBFA 0%,#BFE4DE 100%);color:var(--ink);}
+  .stage-wrap{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;}
+  .stage{position:relative;width:min(100vw,177.78vh);height:min(100vh,56.25vw);background:linear-gradient(160deg,var(--bg-sky) 0%,var(--bg-deep) 100%);border-radius:clamp(10px,1.2vw,22px);box-shadow:0 1.5vw 4vw rgba(15,60,55,0.28),inset 0 0 0 clamp(2px,0.3vw,6px) rgba(255,255,255,0.6);overflow:hidden;display:flex;flex-direction:column;}
+
+  /* HEADER */
+  .topbar{flex:0 0 auto;display:flex;align-items:center;gap:clamp(6px,0.8vw,14px);padding:clamp(6px,1vh,14px) clamp(10px,1.4vw,22px);background:linear-gradient(90deg,var(--lab-teal-dark),var(--lab-teal));color:var(--white);}
+  .brand{display:flex;align-items:center;gap:clamp(6px,0.6vw,10px);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(14px,2vw,24px);white-space:nowrap;}
+  .brand .lens{width:clamp(24px,3vw,38px);height:clamp(24px,3vw,38px);border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:clamp(14px,1.8vw,22px);box-shadow:inset 0 0 0 clamp(2px,0.3vw,4px) var(--soap-yellow);}
+  .tabs{flex:1;display:flex;gap:clamp(4px,0.5vw,10px);justify-content:center;flex-wrap:nowrap;}
+  .tab-btn{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:clamp(11px,1.3vw,17px);padding:clamp(6px,1vh,11px) clamp(9px,1.4vw,20px);border:none;border-radius:999px;background:rgba(255,255,255,0.14);color:var(--white);cursor:pointer;transition:background .15s,transform .15s;white-space:nowrap;}
+  .tab-btn:hover{background:rgba(255,255,255,0.26);transform:translateY(-1px);}
+  .tab-btn.active{background:var(--soap-yellow);color:var(--lab-teal-dark);}
+  .reset-btn{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:clamp(11px,1.2vw,16px);padding:clamp(6px,1vh,11px) clamp(9px,1.3vw,18px);border:none;border-radius:999px;background:var(--alert-coral);color:var(--white);cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 3px 0 #C74336;}
+  .reset-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #C74336;}
+  .mute-btn{border:none;background:rgba(255,255,255,0.16);color:var(--white);width:clamp(28px,2.8vw,38px);height:clamp(28px,2.8vw,38px);border-radius:50%;cursor:pointer;font-size:clamp(13px,1.5vw,19px);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+
+  /* MAIN */
+  .content{flex:1 1 auto;min-height:0;padding:clamp(8px,1.4vh,18px) clamp(14px,2vw,30px);display:none;}
+  .content.active{display:flex;flex-direction:column;height:100%;min-height:0;}
+  h2.panel-title{font-family:'Baloo 2',sans-serif;font-size:clamp(18px,2.6vw,34px);color:var(--lab-teal-dark);margin:0 0 clamp(6px,1vh,10px) 0;display:flex;align-items:center;gap:10px;}
+  .sub{font-size:clamp(12px,1.3vw,17px);color:#3B5C56;margin:0 0 clamp(8px,1.2vh,12px) 0;font-weight:700;}
+
+  .speak-btn{border:none;background:var(--soap-yellow);color:var(--lab-teal-dark);width:clamp(24px,2.6vw,36px);height:clamp(24px,2.6vw,36px);border-radius:50%;cursor:pointer;font-size:clamp(12px,1.4vw,18px);display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 3px 0 rgba(0,0,0,0.15);}
+  .speak-btn:active{transform:translateY(2px);box-shadow:none;}
+
+  /* TEORI — kartu besar, sedikit teks */
+  .teori-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(8px,1.2vw,18px);}
+  .fact-card{background:var(--white);border-radius:clamp(10px,1.2vw,18px);padding:clamp(8px,1.4vh,16px) clamp(10px,1.4vw,18px);box-shadow:0 4px 0 rgba(27,153,139,0.18);display:flex;align-items:center;gap:clamp(8px,1.2vw,16px);border:3px solid transparent;}
+  .fact-card .icon{font-size:clamp(30px,4.2vw,54px);flex:0 0 auto;}
+  .fact-card .txt{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;}
+  .fact-card p{font-size:clamp(13px,1.7vw,22px);line-height:1.3;margin:0;color:var(--ink);font-weight:800;}
+  .fact-card.germ1{border-color:var(--germ-green);}
+  .fact-card.germ2{border-color:var(--soap-yellow);}
+  .fact-card.germ3{border-color:var(--alert-coral);}
+
+  /* PROSEDUR */
+  .steps{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:clamp(5px,0.9vh,9px);}
+  .step-row{display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);background:var(--white);border-radius:999px;padding:clamp(7px,1.1vh,13px) clamp(12px,1.6vw,22px);box-shadow:0 3px 0 rgba(27,153,139,0.15);}
+  .step-num{flex:0 0 auto;width:clamp(26px,3vw,40px);height:clamp(26px,3vw,40px);border-radius:50%;background:var(--lab-teal);color:var(--white);display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:clamp(14px,1.6vw,20px);}
+  .step-row p{margin:0;font-size:clamp(13px,1.6vw,21px);font-weight:800;flex:1;}
+  .step-row .em{font-size:clamp(18px,2.2vw,28px);margin-right:6px;}
+
+  /* SIMULASI */
+  .sim-wrap{flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(10px,1.5vw,20px);}
+  .lens-box{position:relative;background:var(--white);border-radius:clamp(10px,1.2vw,18px);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(27,153,139,0.18);overflow:hidden;}
+  .lens{position:relative;width:min(85%,30vh);aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7FBFA,#DFF1EE 70%);box-shadow:0 0 0 clamp(6px,1vw,14px) var(--lab-teal),inset 0 0 20px rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .hand-svg{width:78%;height:78%;}
+  .germ{position:absolute;width:8%;aspect-ratio:1/1;transform-origin:center;animation:wiggle 1.6s ease-in-out infinite;}
+  @keyframes wiggle{0%,100%{transform:rotate(-8deg) scale(1);}50%{transform:rotate(8deg) scale(1.08);}}
+  .bubble{position:absolute;bottom:-10%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,0.95),rgba(255,201,74,0.35));animation:rise 1.4s ease-in forwards;pointer-events:none;}
+  @keyframes rise{0%{transform:translateY(0) scale(0.6);opacity:0.9;}100%{transform:translateY(-130%) scale(1.1);opacity:0;}}
+  .gauge-label{position:absolute;top:clamp(6px,1vh,10px);left:0;right:0;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(13px,1.6vw,20px);}
+  .count-label{position:absolute;bottom:clamp(6px,1vh,10px);left:0;right:0;text-align:center;font-size:clamp(11px,1.3vw,16px);color:#3B5C56;font-weight:800;}
+
+  .sim-controls{display:flex;flex-direction:column;gap:clamp(7px,1.1vh,12px);min-height:0;}
+  .msg-box{background:var(--white);border-radius:clamp(10px,1.1vw,16px);padding:clamp(8px,1.2vh,12px) clamp(12px,1.4vw,18px);font-size:clamp(13px,1.6vw,20px);box-shadow:0 3px 0 rgba(27,153,139,0.15);min-height:clamp(34px,6vh,50px);display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;color:var(--lab-teal-dark);}
+  .clean-bar-wrap{background:var(--white);border-radius:999px;padding:clamp(4px,0.6vh,7px);box-shadow:0 3px 0 rgba(27,153,139,0.15);}
+  .clean-bar-bg{background:#E4EEEC;border-radius:999px;height:clamp(14px,1.9vh,20px);overflow:hidden;}
+  .clean-bar-fill{height:100%;background:linear-gradient(90deg,var(--alert-coral),var(--soap-yellow));width:100%;transition:width .4s ease;border-radius:999px;}
+  .sim-btn{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(13px,1.6vw,20px);border:none;border-radius:clamp(12px,1.2vw,16px);padding:clamp(9px,1.4vh,15px) clamp(10px,1.2vw,16px);cursor:pointer;color:var(--white);text-align:left;display:flex;align-items:center;gap:10px;box-shadow:0 3px 0 rgba(0,0,0,0.18);}
+  .sim-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,0.18);}
+  .sim-btn:disabled{opacity:0.5;cursor:not-allowed;}
+  .btn-dirty{background:var(--alert-coral);}
+  .btn-water{background:#3AA6C4;}
+  .btn-soap{background:var(--germ-green-dark);}
+  .progress-wrap{display:none;}
+  .progress-wrap.show{display:block;}
+  .progress-bg{background:#E4EEEC;border-radius:999px;height:clamp(12px,1.6vh,18px);overflow:hidden;}
+  .progress-fill{height:100%;background:var(--germ-green);width:0%;border-radius:999px;}
+
+  /* LKPD */
+  .lkpd-wrap{flex:1;min-height:0;display:flex;flex-direction:column;}
+  .quiz-progress{display:flex;gap:7px;justify-content:center;margin-bottom:clamp(7px,1.1vh,11px);}
+  .dot{width:clamp(9px,1vw,13px);height:clamp(9px,1vw,13px);border-radius:50%;background:#D6E7E3;}
+  .dot.done{background:var(--lab-teal);}
+  .dot.now{background:var(--soap-yellow);}
+  .quiz-card{flex:1;min-height:0;background:var(--white);border-radius:clamp(10px,1.2vw,18px);padding:clamp(12px,1.9vh,22px) clamp(16px,2vw,28px);box-shadow:0 4px 0 rgba(27,153,139,0.18);display:flex;flex-direction:column;gap:clamp(8px,1.2vh,12px);overflow:hidden;}
+  .q-head{display:flex;align-items:center;gap:10px;}
+  .q-text{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(16px,2.1vw,27px);color:var(--lab-teal-dark);margin:0;flex:1;}
+  .options{display:flex;flex-direction:column;gap:clamp(7px,1.1vh,11px);flex:1;}
+  .opt-btn{text-align:left;font-size:clamp(14px,1.7vw,21px);font-family:'Nunito',sans-serif;font-weight:800;padding:clamp(9px,1.4vh,14px) clamp(14px,1.6vw,20px);border-radius:clamp(10px,1.1vw,14px);border:3px solid #D6E7E3;background:#F7FBFA;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:10px;}
+  .opt-btn:hover{border-color:var(--lab-teal);}
+  .opt-btn .em{font-size:clamp(18px,2.2vw,28px);}
+  .opt-btn.correct{background:#E1F3D8;border-color:var(--germ-green-dark);color:var(--germ-green-dark);}
+  .opt-btn.wrong{background:#FCE1DD;border-color:var(--alert-coral);color:#B4392C;}
+  .feedback{font-size:clamp(13px,1.5vw,19px);font-weight:800;min-height:1.4em;}
+  .feedback.ok{color:var(--germ-green-dark);}
+  .feedback.no{color:#B4392C;}
+  .quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;}
+  .nav-btn{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(13px,1.5vw,19px);border:none;border-radius:999px;padding:clamp(8px,1.2vh,13px) clamp(16px,1.8vw,24px);background:var(--lab-teal);color:var(--white);cursor:pointer;}
+  .nav-btn:disabled{opacity:0.4;cursor:not-allowed;}
+  .score-tag{font-size:clamp(13px,1.5vw,19px);font-weight:900;color:var(--lab-teal-dark);}
+  .quiz-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;}
+  .quiz-done .big{font-family:'Baloo 2',sans-serif;font-size:clamp(24px,3.6vw,46px);color:var(--lab-teal-dark);}
+
+  /* PENGEMBANG */
+  .dev-wrap{flex:1;min-height:0;display:flex;gap:clamp(10px,1.5vw,20px);align-items:stretch;}
+  .dev-card{flex:1;background:var(--white);border-radius:clamp(10px,1.2vw,18px);box-shadow:0 4px 0 rgba(27,153,139,0.18);padding:clamp(12px,1.9vh,20px) clamp(16px,2vw,24px);display:flex;flex-direction:column;justify-content:center;gap:clamp(5px,0.9vh,9px);}
+  .dev-card h3{font-family:'Baloo 2',sans-serif;color:var(--lab-teal-dark);margin:0 0 4px 0;font-size:clamp(15px,1.7vw,20px);}
+  .dev-card p,.dev-card li{font-size:clamp(12px,1.25vw,16px);line-height:1.45;margin:0;}
+  .dev-card ul{margin:0;padding-left:1.1em;}
+  .dev-badge{width:clamp(64px,8.5vw,116px);height:clamp(64px,8.5vw,116px);border-radius:50%;background:linear-gradient(160deg,var(--lab-teal),var(--lab-teal-dark));display:flex;align-items:center;justify-content:center;font-size:clamp(28px,3.6vw,50px);margin:0 auto clamp(7px,1.1vh,11px) auto;color:var(--white);box-shadow:0 0 0 clamp(4px,0.6vw,8px) var(--soap-yellow);}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+
+    <div class="topbar">
+      <div class="brand"><span class="lens">🔬</span> Lab Kuman</div>
+      <div class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="teori">📖 Teori</button>
+        <button class="tab-btn" data-tab="prosedur">📋 Prosedur</button>
+        <button class="tab-btn" data-tab="simulasi">🧫 Simulasi</button>
+        <button class="tab-btn" data-tab="lkpd">📝 LKPD</button>
+        <button class="tab-btn" data-tab="pengembang">👩‍🏫 Guru</button>
+      </div>
+      <button class="mute-btn" id="muteBtn" title="Bunyi on/off">🔊</button>
+      <button class="reset-btn" id="resetBtn">🔄 Ulang</button>
+    </div>
+
+    <!-- TEORI -->
+    <div class="content active" id="panel-teori">
+      <h2 class="panel-title">🦠 Ayo Kenali Kuman!
+        <button class="speak-btn" data-say="Ayo kenali kuman!">🔊</button>
+      </h2>
+      <div class="teori-grid">
+        <div class="fact-card germ1">
+          <div class="icon">🦠</div>
+          <div class="txt">
+            <p>Kuman itu kecil sekali. Tidak kelihatan mata kita.</p>
+          </div>
+          <button class="speak-btn" data-say="Kuman itu kecil sekali. Tidak kelihatan mata kita.">🔊</button>
+        </div>
+        <div class="fact-card germ2">
+          <div class="icon">🖐️</div>
+          <div class="txt"><p>Kuman suka ada di tangan kotor.</p></div>
+          <button class="speak-btn" data-say="Kuman suka ada di tangan kotor.">🔊</button>
+        </div>
+        <div class="fact-card germ3">
+          <div class="icon">🤒</div>
+          <div class="txt"><p>Kuman bisa membuat kita sakit.</p></div>
+          <button class="speak-btn" data-say="Kuman bisa membuat kita sakit.">🔊</button>
+        </div>
+        <div class="fact-card germ1">
+          <div class="icon">🧼</div>
+          <div class="txt"><p>Cuci tangan pakai sabun. Kuman jadi hilang!</p></div>
+          <button class="speak-btn" data-say="Cuci tangan pakai sabun. Kuman jadi hilang!">🔊</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROSEDUR -->
+    <div class="content" id="panel-prosedur">
+      <h2 class="panel-title">📋 Ayo Ikuti Langkahnya
+        <button class="speak-btn" data-say="Ayo ikuti langkahnya.">🔊</button>
+      </h2>
+      <div class="steps">
+        <div class="step-row"><span class="step-num">1</span><p><span class="em">🔬</span>Buka tab Simulasi.</p><button class="speak-btn" data-say="Satu. Buka tab Simulasi.">🔊</button></div>
+        <div class="step-row"><span class="step-num">2</span><p><span class="em">🖐️</span>Klik tombol Tangan Kotor.</p><button class="speak-btn" data-say="Dua. Klik tombol Tangan Kotor.">🔊</button></div>
+        <div class="step-row"><span class="step-num">3</span><p><span class="em">💧</span>Coba klik tombol Cuci Air.</p><button class="speak-btn" data-say="Tiga. Coba klik tombol Cuci Air.">🔊</button></div>
+        <div class="step-row"><span class="step-num">4</span><p><span class="em">🧼</span>Klik tombol Cuci Sabun.</p><button class="speak-btn" data-say="Empat. Klik tombol Cuci Sabun.">🔊</button></div>
+        <div class="step-row"><span class="step-num">5</span><p><span class="em">✨</span>Lihat, kuman hilang semua!</p><button class="speak-btn" data-say="Lima. Lihat, kuman hilang semua!">🔊</button></div>
+      </div>
+    </div>
+
+    <!-- SIMULASI -->
+    <div class="content" id="panel-simulasi">
+      <h2 class="panel-title">🧫 Ayo Cuci Tangan
+        <button class="speak-btn" data-say="Ayo cuci tangan.">🔊</button>
+      </h2>
+      <div class="sim-wrap">
+        <div class="lens-box">
+          <div class="lens" id="lens">
+            <div class="gauge-label" id="gaugeLabel">Sangat Kotor!</div>
+            <svg class="hand-svg" viewBox="0 0 200 200">
+              <ellipse cx="100" cy="150" rx="55" ry="38" fill="#F3C29A"/>
+              <rect x="60" y="60" width="18" height="70" rx="9" fill="#F3C29A"/>
+              <rect x="82" y="45" width="18" height="90" rx="9" fill="#F3C29A"/>
+              <rect x="104" y="45" width="18" height="90" rx="9" fill="#F3C29A"/>
+              <rect x="126" y="55" width="18" height="80" rx="9" fill="#F3C29A"/>
+              <ellipse cx="100" cy="150" rx="55" ry="38" fill="none" stroke="#D99E6B" stroke-width="2" opacity="0.4"/>
+            </svg>
+            <div id="germLayer"></div>
+          </div>
+          <div class="count-label" id="countLabel">Kuman: 12</div>
+        </div>
+        <div class="sim-controls">
+          <div class="msg-box"><span id="msgBox">👀 Tangannya kotor! Ayo bersihkan.</span><button class="speak-btn" id="msgSpeak">🔊</button></div>
+          <div class="clean-bar-wrap"><div class="clean-bar-bg"><div class="clean-bar-fill" id="cleanFill"></div></div></div>
+          <button class="sim-btn btn-dirty" id="btnDirty">🖐️ Tangan Kotor</button>
+          <button class="sim-btn btn-water" id="btnWater">💧 Cuci Air</button>
+          <button class="sim-btn btn-soap" id="btnSoap">🧼 Cuci Sabun</button>
+          <div class="progress-wrap" id="progressWrap"><div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LKPD -->
+    <div class="content" id="panel-lkpd">
+      <h2 class="panel-title">📝 Ayo Jawab</h2>
+      <div class="lkpd-wrap">
+        <div class="quiz-progress" id="quizDots"></div>
+        <div class="quiz-card" id="quizCard"></div>
+      </div>
+    </div>
+
+    <!-- PENGEMBANG -->
+    <div class="content" id="panel-pengembang">
+      <h2 class="panel-title">👩‍🏫 Tentang Lab Ini</h2>
+      <div class="dev-wrap">
+        <div class="dev-card">
+          <div class="dev-badge">🔬</div>
+          <h3 style="text-align:center;">Lab Maya Kuman</h3>
+          <p style="text-align:center;">Untuk siswa Kelas 1 SD 4 Tamblang yang baru belajar membaca</p>
+        </div>
+        <div class="dev-card">
+          <h3>Informasi</h3>
+          <ul>
+            <li><b>Mata Pelajaran:</b> IPA — Kesehatan &amp; Diri Sendiri</li>
+            <li><b>Sasaran:</b> Siswa Kelas 1 Sekolah Dasar</li>
+            <li><b>Fitur khusus:</b> Tombol 🔊 untuk membacakan teks bagi siswa yang baru belajar membaca</li>
+            <li><b>Tujuan:</b> Mengenal kuman dan kebiasaan cuci tangan</li>
+            <li><b>Dikembangkan untuk:</b> SD 4 Tamblang</li>
+            <li><b>Dibuat dengan bantuan:</b> Claude (Anthropic) — Versi 1.0, 2026</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ================= AUDIO EFEK ================= */
+let audioCtx=null, muted=false;
+function ensureCtx(){ if(!audioCtx){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); } if(audioCtx.state==='suspended'){audioCtx.resume();} }
+function tone(freq,dur,type='sine',vol=0.18,delay=0){
+  if(muted) return;
+  ensureCtx();
+  const t0=audioCtx.currentTime+delay;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type=type; osc.frequency.setValueAtTime(freq,t0);
+  gain.gain.setValueAtTime(vol,t0);
+  gain.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(t0); osc.stop(t0+dur+0.02);
+}
+function sndClick(){ tone(520,0.08,'triangle',0.15); }
+function sndTab(){ tone(660,0.06,'sine',0.12); }
+function sndAddGerm(){ tone(180,0.18,'sawtooth',0.12); tone(140,0.22,'sawtooth',0.1,0.06); }
+function sndWater(){ for(let i=0;i<5;i++){ tone(300+Math.random()*400,0.06,'sine',0.08,i*0.05); } }
+function sndSuccess(){ [523,659,784,1046].forEach((f,i)=>tone(f,0.22,'sine',0.16,i*0.11)); }
+function sndWrong(){ tone(220,0.25,'sawtooth',0.15); tone(160,0.3,'sawtooth',0.12,0.08); }
+function sndCorrect(){ tone(660,0.12,'sine',0.16); tone(880,0.18,'sine',0.16,0.1); }
+function sndReset(){ [500,400,300].forEach((f,i)=>tone(f,0.14,'triangle',0.13,i*0.07)); }
+
+/* ================= BACA NYARING (TEXT-TO-SPEECH) ================= */
+function speak(text){
+  if(muted) return;
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='id-ID'; u.rate=0.82; u.pitch=1.05;
+  window.speechSynthesis.speak(u);
+}
+document.querySelectorAll('.speak-btn[data-say]').forEach(btn=>{
+  btn.addEventListener('click',()=>speak(btn.dataset.say));
+});
+document.getElementById('msgSpeak').addEventListener('click',()=>speak(document.getElementById('msgBox').textContent));
+
+document.getElementById('muteBtn').addEventListener('click',function(){
+  muted=!muted;
+  this.textContent = muted ? '🔇' : '🔊';
+  if(muted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+});
+
+/* ================= TABS ================= */
+const tabBtns=document.querySelectorAll('.tab-btn');
+tabBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    sndTab();
+    tabBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ================= SIMULASI ================= */
+const MAX_GERMS=12;
+let germCount=MAX_GERMS;
+let washing=false;
+const germLayer=document.getElementById('germLayer');
+const countLabel=document.getElementById('countLabel');
+const gaugeLabel=document.getElementById('gaugeLabel');
+const cleanFill=document.getElementById('cleanFill');
+const msgBox=document.getElementById('msgBox');
+const lens=document.getElementById('lens');
+const btnDirty=document.getElementById('btnDirty');
+const btnWater=document.getElementById('btnWater');
+const btnSoap=document.getElementById('btnSoap');
+const progressWrap=document.getElementById('progressWrap');
+const progressFill=document.getElementById('progressFill');
+
+const germPositions=[
+  [18,22],[45,12],[70,20],[85,40],[12,45],[30,60],
+  [55,68],[78,62],[90,20],[8,70],[60,30],[38,80]
+];
+
+function makeGermSVG(x,y){
+  return `<svg class="germ" style="left:${x}%; top:${y}%; animation-delay:${(x%10)/10}s;" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="9" fill="#7CB518" stroke="#5A870F" stroke-width="1.5"/>
+    <g stroke="#5A870F" stroke-width="2">
+      <line x1="20" y1="5" x2="20" y2="10"/><line x1="20" y1="30" x2="20" y2="35"/>
+      <line x1="5" y1="20" x2="10" y2="20"/><line x1="30" y1="20" x2="35" y2="20"/>
+      <line x1="9" y1="9" x2="12.5" y2="12.5"/><line x1="31" y1="9" x2="27.5" y2="12.5"/>
+      <line x1="9" y1="31" x2="12.5" y2="27.5"/><line x1="31" y1="31" x2="27.5" y2="27.5"/>
+    </g>
+    <circle cx="17" cy="18" r="2" fill="#F7FBFA"/>
+  </svg>`;
+}
+
+function renderGerms(){
+  germLayer.innerHTML='';
+  for(let i=0;i<germCount;i++){
+    const pos=germPositions[i%germPositions.length];
+    germLayer.insertAdjacentHTML('beforeend', makeGermSVG(pos[0],pos[1]));
+  }
+  countLabel.textContent='Kuman: '+germCount;
+  const pct=Math.round((germCount/MAX_GERMS)*100);
+  cleanFill.style.width=pct+'%';
+  if(germCount===0){ gaugeLabel.textContent='Bersih Sekali! ✨'; gaugeLabel.style.color='#5A870F'; }
+  else if(germCount<=4){ gaugeLabel.textContent='Agak Bersih'; gaugeLabel.style.color='#1B998B'; }
+  else if(germCount<=8){ gaugeLabel.textContent='Kotor'; gaugeLabel.style.color='#C98A1F'; }
+  else { gaugeLabel.textContent='Sangat Kotor!'; gaugeLabel.style.color='#B4392C'; }
+}
+
+function setMsg(text){ msgBox.textContent=text; speak(text); }
+
+function spawnBubbles(){
+  for(let i=0;i<10;i++){
+    const b=document.createElement('div');
+    b.className='bubble';
+    const size=6+Math.random()*14;
+    b.style.width=size+'px'; b.style.height=size+'px';
+    b.style.left=(Math.random()*90)+'%';
+    b.style.animationDelay=(Math.random()*0.4)+'s';
+    lens.appendChild(b);
+    setTimeout(()=>b.remove(),1600);
+  }
+}
+
+btnDirty.addEventListener('click',()=>{
+  if(washing) return;
+  sndAddGerm();
+  germCount=Math.min(MAX_GERMS, germCount+4);
+  renderGerms();
+  setMsg('😷 Kuman bertambah banyak!');
+});
+
+btnWater.addEventListener('click',()=>{
+  if(washing) return;
+  sndWater();
+  germCount=Math.max(0, germCount-2);
+  renderGerms();
+  setMsg(germCount>0 ? '💧 Masih ada kuman!' : '👍 Kuman hilang. Coba pakai sabun juga ya!');
+});
+
+btnSoap.addEventListener('click',()=>{
+  if(washing || germCount===0){ if(germCount===0) setMsg('✨ Tanganmu sudah bersih!'); return; }
+  washing=true;
+  btnDirty.disabled=true; btnWater.disabled=true; btnSoap.disabled=true;
+  setMsg('🧼 Cuci tangan pakai sabun...');
+  progressWrap.classList.add('show');
+  progressFill.style.transition='width 6s linear';
+  progressFill.style.width='0%';
+  requestAnimationFrame(()=>{ progressFill.style.width='100%'; });
+  sndWater();
+  setTimeout(sndWater,1500);
+  setTimeout(sndWater,3000);
+  setTimeout(()=>{
+    germCount=0;
+    renderGerms();
+    spawnBubbles();
+    sndSuccess();
+    setMsg('✨ Bersih! Kuman hilang semua!');
+    washing=false;
+    btnDirty.disabled=false; btnWater.disabled=false; btnSoap.disabled=false;
+    progressWrap.classList.remove('show');
+    progressFill.style.transition='none';
+    progressFill.style.width='0%';
+  },6000);
+});
+
+renderGerms();
+
+/* ================= LKPD (SEDERHANA, UNTUK KELAS 1) ================= */
+const quizData=[
+  {
+    q:'Kuman itu apa?',
+    opts:[{t:'Kecil sekali',em:'🦠'},{t:'Besar',em:'🐘'},{t:'Berwarna pink',em:'🎀'}],
+    correct:0,
+    fbOk:'Betul! Kuman itu kecil sekali.',
+    fbNo:'Belum tepat. Kuman itu kecil sekali.'
+  },
+  {
+    q:'Kuman suka ada di mana?',
+    opts:[{t:'Buku',em:'📖'},{t:'Tangan kotor',em:'🖐️'},{t:'Awan',em:'☁️'}],
+    correct:1,
+    fbOk:'Benar! Kuman suka di tangan kotor.',
+    fbNo:'Belum tepat. Kuman suka di tangan kotor.'
+  },
+  {
+    q:'Apa yang membuat kuman hilang?',
+    opts:[{t:'Sabun',em:'🧼'},{t:'Pasir',em:'🏖️'},{t:'Krayon',em:'🖍️'}],
+    correct:0,
+    fbOk:'Betul sekali! Sabun membuat kuman hilang.',
+    fbNo:'Belum tepat. Sabun yang membuat kuman hilang.'
+  }
+];
+let qIndex=0, qScore=0, qAnswered=[];
+
+function renderDots(){
+  const dotsWrap=document.getElementById('quizDots');
+  dotsWrap.innerHTML='';
+  quizData.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='dot' + (qAnswered[i]!==undefined ? ' done' : (i===qIndex ? ' now':''));
+    dotsWrap.appendChild(d);
+  });
+}
+
+function renderQuiz(){
+  renderDots();
+  const card=document.getElementById('quizCard');
+  if(qIndex>=quizData.length){
+    card.innerHTML = `<div class="quiz-done">
+      <div class="big">🎉 Selesai!</div>
+      <div class="score-tag">Skormu: ${qScore} dari ${quizData.length}</div>
+      <button class="nav-btn" id="restartQuiz">🔁 Ulangi</button>
+    </div>`;
+    speak('Selesai! Skormu '+qScore+' dari '+quizData.length);
+    document.getElementById('restartQuiz').addEventListener('click',()=>{
+      sndClick(); qIndex=0; qScore=0; qAnswered=[]; renderQuiz();
+    });
+    return;
+  }
+  const item=quizData[qIndex];
+  const already=qAnswered[qIndex];
+  card.innerHTML = `
+    <div class="q-head">
+      <p class="q-text">${item.q}</p>
+      <button class="speak-btn" id="qSpeak">🔊</button>
+    </div>
+    <div class="options" id="optsWrap"></div>
+    <p class="feedback" id="fbText"></p>
+    <div class="quiz-nav">
+      <span class="score-tag">Skor: ${qScore}</span>
+      <button class="nav-btn" id="nextBtn" ${already===undefined?'disabled':''}>${qIndex===quizData.length-1?'Selesai ➜':'Lanjut ➜'}</button>
+    </div>
+  `;
+  document.getElementById('qSpeak').addEventListener('click',()=>speak(item.q));
+  if(already===undefined) speak(item.q);
+  const optsWrap=document.getElementById('optsWrap');
+  item.opts.forEach((opt,i)=>{
+    const b=document.createElement('button');
+    b.className='opt-btn';
+    b.innerHTML=`<span class="em">${opt.em}</span> ${opt.t}`;
+    if(already!==undefined){
+      b.disabled=true;
+      if(i===item.correct) b.classList.add('correct');
+      else if(i===already) b.classList.add('wrong');
+    }
+    b.addEventListener('click',()=>{
+      if(qAnswered[qIndex]!==undefined) return;
+      qAnswered[qIndex]=i;
+      const fb=document.getElementById('fbText');
+      if(i===item.correct){
+        qScore++; sndCorrect();
+        fb.textContent=item.fbOk; fb.className='feedback ok';
+        b.classList.add('correct');
+        speak(item.fbOk);
+      } else {
+        sndWrong();
+        fb.textContent=item.fbNo; fb.className='feedback no';
+        b.classList.add('wrong');
+        [...optsWrap.children][item.correct].classList.add('correct');
+        speak(item.fbNo);
+      }
+      [...optsWrap.children].forEach(el=>el.disabled=true);
+      document.getElementById('nextBtn').disabled=false;
+      renderDots();
+    });
+    optsWrap.appendChild(b);
+  });
+  document.getElementById('nextBtn').addEventListener('click',()=>{
+    sndClick(); qIndex++; renderQuiz();
+  });
+}
+renderQuiz();
+
+/* ================= RESET GLOBAL ================= */
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  sndReset();
+  washing=false;
+  btnDirty.disabled=false; btnWater.disabled=false; btnSoap.disabled=false;
+  progressWrap.classList.remove('show');
+  progressFill.style.transition='none'; progressFill.style.width='0%';
+  germCount=MAX_GERMS;
+  renderGerms();
+  setMsg('🔄 Tangan kotor lagi. Ayo bersihkan!');
+  qIndex=0; qScore=0; qAnswered=[];
+  renderQuiz();
+});
+</script>
+</body>
+</html>
